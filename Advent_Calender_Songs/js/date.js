@@ -9,3 +9,12 @@ export function getToday() {
   const pad = (value) => String(value).padStart(2, "0");
   return `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}`;
 }
+
+export function isPreviewMode() {
+  return getToday() < "2026-12-01";
+}
+
+export function canOpenDate(date) {
+  const today = getToday();
+  return today < "2026-12-01" || today >= date;
+}

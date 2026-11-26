@@ -18,6 +18,8 @@ Open `http://localhost:8000/?calendar=regular` for the regular calendar. `?calen
 
 Each calendar keeps separate opened-door progress in the current browser. There is no cross-device sync; if browser storage is blocked, progress lasts only while the page remains open.
 
-For testing, set `ALLOW_DATE_OVERRIDE` in `js/date.js` to `true` and add `&today=2026-12-05` to a calendar URL. Set it back to `false` before publishing. Without the override, the local device date determines when doors unlock.
+Through November 30, 2026, all doors can be opened for testing. From local midnight on December 1, doors automatically follow their normal dates. Test openings are saved separately and do not carry into the real calendar.
+
+To simulate a particular date, set `ALLOW_DATE_OVERRIDE` in `js/date.js` to `true` and add `&today=2026-12-05` to a calendar URL. Set it back to `false` before publishing. Without the override, the local device date determines the mode and when doors unlock.
 
 Calendar links are not private or secret. Anyone with access to the site or public repository can inspect all calendar data and covers, including future days.

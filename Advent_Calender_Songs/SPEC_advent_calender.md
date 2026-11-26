@@ -183,6 +183,7 @@ The most common bug on mobile is doors firing while the person only wants to scr
 
 - `getToday()` returns the device's **local** date as `YYYY-MM-DD` (build it from `getFullYear/getMonth/getDate`, never via `toISOString()`, which is UTC and shifts the day). Doors therefore unlock at the local midnight of the person.
 - Comparison is plain string comparison of `YYYY-MM-DD`.
+- Through November 30, 2026, date locks are disabled for testing and every day can be opened. Starting December 1, normal date checks apply automatically, including to direct day links. When the mode changes while the page is open, close any active day and refresh door states.
 - For testing: `config.ALLOW_DATE_OVERRIDE = true` enables `?calendar=alex&today=2026-12-05` in the URL. **Must be set to `false` before the gift goes live.** The override applies only to the current page view, not to other calendar links.
 - Known and accepted limitation: the check uses the device clock, so someone changing the phone date can peek ahead.
 
@@ -194,6 +195,7 @@ export function markOpened(calendarId, day) // stores ISO timestamp
 ```
 
 - Implementation: `localStorage`, one JSON object per calendar, keyed as `advent2026:v1:<calendarId>`. Always use the selected, validated calendar ID for reads and writes.
+- During the pre-December test period, use a separate key `advent2026:v1:<calendarId>:preview` so test openings do not carry into the real calendar.
 - Wrap every read and write in `try/catch`. If storage is unavailable (private mode), fall back to an in-memory object per calendar and keep working. In-memory progress lasts only for the current page session.
 - State is per browser/device; no sync needed for now. Keep the module interface backend-agnostic so Firebase can replace it later.
 
@@ -231,12 +233,13 @@ Provided assets (`assets/`): `background.svg`, `snow-tile.svg`, `banner.svg`, `d
 - [ ] Reload, direct day links, UI back and browser/Android back preserve the selected calendar; a direct link to a future day does not reveal it.
 - [ ] Missing, duplicate, invalid or unknown calendar IDs, and missing or invalid calendar data, show a friendly error without falling back to another calendar.
 - [ ] `?today=` override works only while `ALLOW_DATE_OVERRIDE` is true and can be combined with `?calendar=`.
+- [ ] All doors open through November 30; from December 1, future doors and direct links are locked again. Preview openings do not appear in the normal calendar, even when the page stays open across midnight.
 - [ ] `prefers-reduced-motion` honored.
 
 ## 11. Assumptions to confirm (change before building if wrong)
 
 1. UI texts (error messages, captions) are in **English**.
-2. Doors unlock Dec 1 to Dec 24, 2026 by the device's local date.
+2. Before December 1, 2026 all doors are available for testing; thereafter doors unlock Dec 1 to Dec 24 by the device's local date.
 3. Day numbers are scattered across the page (shuffled), not in order 1 to 24.
 4. Opened doors keep showing the first cover; for embedded songs, they show the generic interior instead.
 5. Layout is fixed (not random per load) using the provided `layout.json`.

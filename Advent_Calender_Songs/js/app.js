@@ -1,4 +1,4 @@
-import { getToday } from "./date.js";
+import { canOpenDate, isPreviewMode } from "./date.js";
 import { getOpened, markOpened } from "./storage.js";
 import { createDoor, setDoorOpened } from "./door.js";
 import { renderDayPage } from "./dayPage.js";
@@ -16,6 +16,8 @@ let transitionId = 0;
 let clone;
 let toastTimer;
 let activeDay;
+let previewMode;
+let dateTimer;
 
 history.scrollRestoration = "manual";
 
@@ -28,6 +30,40 @@ function showToast(message) {
 
 function futureMessage(day) {
   return `Still wrapped up. This one opens on December ${day.day}.`;
+}
+
+function storageId() {
+  return previewMode ? `${calendarId}:preview` : calendarId;
+}
+
+function refreshDoorStates() {
+  const opened = getOpened(storageId());
+  calendar.querySelectorAll(".door").forEach((button) => {
+    setDoorOpened(button, Boolean(opened[button.dataset.day]));
+  });
+}
+
+function syncPreviewMode() {
+  const current = isPreviewMode();
+  if (current === previewMode) return false;
+  previewMode = current;
+  if (state !== "idle" || location.hash) {
+    history.replaceState(null, "", location.pathname + location.search);
+    showCalendar();
+  } else {
+    refreshDoorStates();
+  }
+  return true;
+}
+
+function scheduleDateRefresh() {
+  clearTimeout(dateTimer);
+  const now = new Date();
+  const midnight = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1);
+  dateTimer = setTimeout(() => {
+    syncPreviewMode();
+    scheduleDateRefresh();
+  }, midnight - now + 50);
 }
 
 async function loadJSON(path) {
@@ -98,7 +134,7 @@ function makeCalendar(data, layout) {
   header.append(title, ornament);
   const grid = document.createElement("div");
   grid.className = "door-grid";
-  const opened = getOpened(calendarId);
+  const opened = getOpened(storageId());
   layout.rows.forEach((_, rowIndex) => {
     const row = document.createElement("div");
     row.className = "door-row";
@@ -134,10 +170,7 @@ function backToCalendar() {
 
 function showCalendar() {
   cancelTransition();
-  const opened = getOpened(calendarId);
-  calendar.querySelectorAll(".door").forEach((button) => {
-    setDoorOpened(button, Boolean(opened[button.dataset.day]));
-  });
+  refreshDoorStates();
   dayPage.hidden = true;
   dayPage.replaceChildren();
   calendar.hidden = false;
@@ -176,8 +209,9 @@ function preloadSongs(day) {
 const pause = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
 async function openDoor(day, button) {
+  syncPreviewMode();
   if (state !== "idle") return;
-  if (getToday() < day.date) {
+  if (!canOpenDate(day.date)) {
     button.classList.remove("shake");
     void button.offsetWidth;
     button.classList.add("shake");
@@ -186,8 +220,8 @@ async function openDoor(day, button) {
   }
 
   savedScroll = window.scrollY;
-  const wasOpened = Boolean(getOpened(calendarId)[day.day]);
-  markOpened(calendarId, day.day);
+  const wasOpened = Boolean(getOpened(storageId())[day.day]);
+  markOpened(storageId(), day.day);
   state = "opening";
   activeDay = day;
   const id = ++transitionId;
@@ -236,6 +270,11 @@ async function openDoor(day, button) {
 }
 
 document.addEventListener("click", (event) => {
+  if (days && syncPreviewMode()) {
+    event.preventDefault();
+    event.stopPropagation();
+    return;
+  }
   if (state !== "opening" && state !== "zooming") return;
   event.preventDefault();
   event.stopPropagation();
@@ -243,6 +282,7 @@ document.addEventListener("click", (event) => {
 }, true);
 
 function applyRoute() {
+  syncPreviewMode();
   cancelTransition();
   const match = /^#day-(\d{1,2})$/.exec(location.hash);
   if (!match) {
@@ -250,14 +290,14 @@ function applyRoute() {
     return;
   }
   const day = days.get(Number(match[1]));
-  if (!day || getToday() < day.date) {
+  if (!day || !canOpenDate(day.date)) {
     history.replaceState(null, "", location.pathname + location.search);
     showCalendar();
     showToast(day ? futureMessage(day) : "This door could not be found.");
     return;
   }
   if (state === "idle") savedScroll = window.scrollY;
-  if (!getOpened(calendarId)[day.day]) markOpened(calendarId, day.day);
+  if (!getOpened(storageId())[day.day]) markOpened(storageId(), day.day);
   setDoorOpened(calendar.querySelector(`[data-day="${day.day}"]`), true);
   showDay(day);
 }
@@ -277,8 +317,20 @@ async function init() {
     validateCalendar(data);
     validateLayout(layout);
     days = new Map(data.days.map((day) => [day.day, day]));
+    previewMode = isPreviewMode();
     makeCalendar(data, layout);
     addEventListener("popstate", applyRoute);
+    document.addEventListener("visibilitychange", () => {
+      if (!document.hidden) {
+        syncPreviewMode();
+        scheduleDateRefresh();
+      }
+    });
+    addEventListener("focus", () => {
+      syncPreviewMode();
+      scheduleDateRefresh();
+    });
+    scheduleDateRefresh();
     applyRoute();
   } catch (error) {
     console.error("Could not open calendar:", error);
