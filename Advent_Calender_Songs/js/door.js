@@ -61,5 +61,5 @@ export function createDoor(dayData, layout, isOpened, onClick) {
 
 export function setDoorOpened(button, opened) {
   button.classList.toggle("opened", opened);
-  button.setAttribute("aria-label", `Door ${button.dataset.day}, ${opened ? "opened" : "closed"}`);
+  button.setAttribute("aria-label", `Türchen ${button.dataset.day}, ${opened ? "geöffnet" : "geschlossen"}`);
 }

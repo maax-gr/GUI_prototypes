@@ -1,10 +1,11 @@
 {
   "year": 2026,
-  "title": "Advent",
+  "title": "Adventskalender Steph",
   "days": [
     {
       "day": 1,
       "date": "2026-12-01",
+      "message": "Ein ganz ruhiger Einstieg in den Dezember. Ruhig aber voller Klang.\nP.S.: Spotify Logo anklicken, um den ganzen Song in Spotify zu hören.",
       "songs": [
         {
           "type": "spotify-embed",

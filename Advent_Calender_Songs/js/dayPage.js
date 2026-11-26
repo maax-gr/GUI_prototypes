@@ -5,17 +5,11 @@ export function createSongCard(song, index) {
     const embed = document.createElement("iframe");
     embed.className = "spotify-embed";
     embed.src = song.spotifyUrl.replace("/track/", "/embed/track/");
-    embed.title = `Spotify player for song ${index + 1}`;
+    embed.title = `Spotify-Player für Lied ${index + 1}`;
     embed.allow = "autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture";
     embed.allowFullscreen = true;
     embed.loading = "lazy";
-    const open = document.createElement("a");
-    open.className = "spotify-link";
-    open.href = song.spotifyUrl;
-    open.target = "_blank";
-    open.rel = "noopener";
-    open.textContent = `Open song ${index + 1} in Spotify`;
-    card.append(embed, open);
+    card.append(embed);
     return card;
   }
   const link = document.createElement("a");
@@ -23,7 +17,7 @@ export function createSongCard(song, index) {
   link.href = song.spotifyUrl;
   link.target = "_blank";
   link.rel = "noopener";
-  link.setAttribute("aria-label", `Open ${song.title} by ${song.artist} in Spotify`);
+  link.setAttribute("aria-label", `${song.title} von ${song.artist} in Spotify öffnen`);
   const cover = document.createElement("img");
   cover.src = song.cover;
   cover.alt = "";
@@ -48,7 +42,7 @@ export function renderDayPage(container, dayData, onBack) {
   const back = document.createElement("button");
   back.type = "button";
   back.className = "back";
-  back.setAttribute("aria-label", "Back to calendar");
+  back.setAttribute("aria-label", "Zurück zum Kalender");
   const icon = document.createElement("img");
   icon.src = "assets/icon-back.svg";
   icon.alt = "";
@@ -60,7 +54,7 @@ export function renderDayPage(container, dayData, onBack) {
   content.className = "day-content";
   const heading = document.createElement("h1");
   heading.className = "day-heading";
-  heading.textContent = `December ${dayData.day}`;
+  heading.textContent = `${dayData.day}. Dezember`;
   content.append(heading);
   if (dayData.message) {
     const message = document.createElement("p");
@@ -74,11 +68,11 @@ export function renderDayPage(container, dayData, onBack) {
   if (hasEmbeds) row.classList.add("has-embeds");
   dayData.songs.forEach((song, index) => row.append(createSongCard(song, index)));
   content.append(row);
-  const caption = document.createElement("p");
-  caption.className = "caption";
-  caption.textContent = hasEmbeds
-    ? "Play here or open a song in Spotify."
-    : "Tap a cover to open it in Spotify.";
-  content.append(caption);
+  if (dayData.songs.some((song) => song.type !== "spotify-embed")) {
+    const caption = document.createElement("p");
+    caption.className = "caption";
+    caption.textContent = "Tippe auf ein Cover, um es in Spotify zu öffnen.";
+    content.append(caption);
+  }
   container.append(content);
 }

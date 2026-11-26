@@ -29,7 +29,7 @@ function showToast(message) {
 }
 
 function futureMessage(day) {
-  return `Still wrapped up. This one opens on December ${day.day}.`;
+  return `Dieses Türchen öffnet sich erst am ${day.day}. Dezember.`;
 }
 
 function storageId() {
@@ -293,7 +293,7 @@ function applyRoute() {
   if (!day || !canOpenDate(day.date)) {
     history.replaceState(null, "", location.pathname + location.search);
     showCalendar();
-    showToast(day ? futureMessage(day) : "This door could not be found.");
+    showToast(day ? futureMessage(day) : "Dieses Türchen konnte nicht gefunden werden.");
     return;
   }
   if (state === "idle") savedScroll = window.scrollY;
@@ -334,7 +334,7 @@ async function init() {
     applyRoute();
   } catch (error) {
     console.error("Could not open calendar:", error);
-    errorBox.textContent = "We couldn't open this calendar. Please check your link and try again.";
+    errorBox.textContent = "Dieser Kalender konnte nicht geöffnet werden. Bitte überprüfe den Link und versuche es erneut.";
     errorBox.hidden = false;
   }
 }

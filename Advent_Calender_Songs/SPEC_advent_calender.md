@@ -18,12 +18,9 @@ js/dayPage.js      # renderDayPage(), createSongCard()
 js/storage.js
 js/date.js
 data/calendars.json        # maps calendar IDs to song files
-data/calendars/alex.json   # example calendar's songs and messages
-data/calendars/sam.json    # another independent calendar
-data/calendars/regular.json # calendar using Spotify embeds
+data/calendars/regular.json # Steph's calendar using Spotify embeds
+data/calendars/raw_list/metal.md # unfilled list for a future calendar
 data/layout.json   # provided, fixed door positions
-covers/alex/       # 01-a.jpg, 02-a.jpg, 02-b.jpg ...
-covers/sam/
 assets/            # provided SVGs
 ```
 
@@ -31,27 +28,25 @@ assets/            # provided SVGs
 
 ### Calendar selection and configuration
 
-Each calendar has a stable, unique ID and a separate data file. `data/calendars.json` is the explicit registry of available calendars; for example:
+Each calendar has a stable, unique ID and a separate data file. `data/calendars.json` is the explicit registry of available calendars; currently:
 
 ```json
 {
-  "alex": "data/calendars/alex.json",
-  "sam": "data/calendars/sam.json"
+  "regular": "data/calendars/regular.json"
 }
 ```
 
-IDs use lowercase letters, digits and hyphens only. Paths in the registry are relative to `index.html`; select files only from this registry, never by constructing a path from arbitrary URL input. To add a calendar, choose a new ID, add its data file and covers, and add its entry to the registry. Do not reuse or rename an ID after sharing its link: it identifies both the calendar and its stored progress.
+IDs use lowercase letters, digits and hyphens only. Paths in the registry are relative to `index.html`; select files only from this registry, never by constructing a path from arbitrary URL input. To add a calendar, choose a new ID, add its data file and any needed covers, and add its entry to the registry. Do not reuse or rename an ID after sharing its link: it identifies both the calendar and its stored progress. The metal list is currently empty and has no calendar link.
 
-Share links to the same Pages deployment, for example:
+Share links to the same Pages deployment; Steph's link is:
 
-- `https://<user>.github.io/<repo-name>/?calendar=alex`
-- `https://<user>.github.io/<repo-name>/?calendar=sam`
+- `https://<user>.github.io/<repo-name>/Advent_Calender_Songs/?calendar=regular`
 
-The required `calendar` query parameter selects exactly one registered calendar. The same link works on multiple devices; opening one calendar must not change another calendar's content or opened-door state. Both example calendars can run over the same December 2026 dates, without scheduling or activation conflicts. The IDs are examples, not required recipient names.
+The required `calendar` query parameter selects exactly one registered calendar. The same link works on multiple devices; opening one calendar must not change another calendar's content or opened-door state. Multiple configured calendars can run over the same December 2026 dates, without scheduling or activation conflicts.
 
 If `calendar` is missing, duplicated, invalid or unknown, show a clear, friendly error instead of silently choosing a calendar or showing another recipient's content. If the registry or selected data file cannot be loaded or is invalid, show a friendly error and do not render a partial or different calendar.
 
-### Per-calendar data file (e.g. `data/calendars/alex.json`)
+### Per-calendar data file (e.g. `data/calendars/regular.json`)
 
 ```json
 {
@@ -67,7 +62,7 @@ If `calendar` is missing, duplicated, invalid or unknown, show a clear, friendly
           "title": "Song title",
           "artist": "Artist",
           "album": "Album or single name",
-          "cover": "covers/alex/01-a.jpg",
+          "cover": "covers/regular/01-a.jpg",
           "spotifyUrl": "https://open.spotify.com/track/XXXXXXXX"
         }
       ]
@@ -114,13 +109,13 @@ The number plate center is at 50% horizontally and 34.7% vertically of the leaf,
 Door states: `closed` (leaf shut) and `opened` (leaf rotated about -105° around Y, cover visible). Opened doors stay open permanently.
 If a day has several songs, the opened door shows the first cover and a small "+1" or "+2" badge.
 
-Accessibility: `aria-label="Door 5, closed"` / `"Door 5, opened"`. Door tap targets are at least 44×44px (they are far larger anyway).
+Accessibility: `aria-label="Türchen 5, geschlossen"` / `"Türchen 5, geöffnet"`. Door tap targets are at least 44×44px (they are far larger anyway).
 
 ## 4. Opening a door
 
 Tap on a door:
 
-**A. Date not reached** (`today < door.date`): door does a short shake (±3°, 300ms), stays closed, and a friendly toast appears near the door or at the bottom (not `alert()`), e.g. *"Still wrapped up. This one opens on December 5th."* Toast auto-hides after about 2.5s, uses `role="status"`. Tone: warm, never technical.
+**A. Date not reached** (`today < door.date`): door does a short shake (±3°, 300ms), stays closed, and a friendly toast appears near the door or at the bottom (not `alert()`), e.g. *"Dieses Türchen öffnet sich erst am 5. Dezember."* Toast auto-hides after about 2.5s, uses `role="status"`. Tone: warm, never technical.
 
 **B. Date reached, door never opened (first time).** Fully automatic sequence:
 
@@ -161,8 +156,8 @@ Text sizes scale down for 2 and 3 songs (e.g. 15/13/12px for 1 song, 13/12/11px 
 
 - For a cover-link song, the cover is an `<a href="spotifyUrl" target="_blank" rel="noopener">`. Tapping the cover opens Spotify (the app if installed, otherwise the web player).
 - Small `assets/icon-play.svg` badge in the cover's bottom-right corner as a hint that it is tappable (scale it with the card).
-- Once per page view, a subtle caption below the row: "Tap a cover to open it in Spotify."
-- For an embed song, show the official Spotify player and a separate link to the track on Spotify. Playback and preview availability depend on Spotify and the listener's account. Unload the player when leaving the day page so it cannot continue playing in the background.
+- For cover-link songs, show a subtle caption below the row: "Tippe auf ein Cover, um es in Spotify zu öffnen."
+- For an embed song, show the official Spotify player without a separate link or caption; its Spotify logo links to Spotify. Playback and preview availability depend on Spotify and the listener's account. Unload the player when leaving the day page so it cannot continue playing in the background.
 
 Back navigation: the browser or Android back button must also return to the calendar (use hash routing: `#day-N`, `#` for the calendar). Preserve the selected `calendar` and any enabled `today` query parameter during all navigation, reloads and direct day-page links. When returning, **restore the previous scroll position** and, ideally, reverse-zoom the cover into its door. Direct day-page links must use the selected calendar and enforce the same date check as door taps: a future day must not show its content.
 
@@ -184,7 +179,7 @@ The most common bug on mobile is doors firing while the person only wants to scr
 - `getToday()` returns the device's **local** date as `YYYY-MM-DD` (build it from `getFullYear/getMonth/getDate`, never via `toISOString()`, which is UTC and shifts the day). Doors therefore unlock at the local midnight of the person.
 - Comparison is plain string comparison of `YYYY-MM-DD`.
 - Through November 30, 2026, date locks are disabled for testing and every day can be opened. Starting December 1, normal date checks apply automatically, including to direct day links. When the mode changes while the page is open, close any active day and refresh door states.
-- For testing: `config.ALLOW_DATE_OVERRIDE = true` enables `?calendar=alex&today=2026-12-05` in the URL. **Must be set to `false` before the gift goes live.** The override applies only to the current page view, not to other calendar links.
+- For testing: `config.ALLOW_DATE_OVERRIDE = true` enables `?calendar=regular&today=2026-12-05` in the URL. **Must be set to `false` before the gift goes live.** The override applies only to the current page view, not to other calendar links.
 - Known and accepted limitation: the check uses the device clock, so someone changing the phone date can peek ahead.
 
 ## 8. State (`js/storage.js`)
@@ -224,7 +219,7 @@ Provided assets (`assets/`): `background.svg`, `snow-tile.svg`, `banner.svg`, `d
 - [ ] First open: swing, hold, auto zoom, day page. Reload: door still open and the sequence does not replay by itself.
 - [ ] Re-tapping an opened door zooms into the day page directly.
 - [ ] Day page with 1, 2 and 3 songs: covers side by side, text readable, tapping a cover opens its own Spotify link.
-- [ ] Embedded days display one player and one Spotify link per song, stacked on phones. Future days do not load players, and leaving a day unloads them.
+- [ ] Embedded days display one player per song, stacked on phones, without separate links or captions. Future days do not load players, and leaving a day unloads them.
 - [ ] Back button (UI and browser/Android) returns to the calendar at the same scroll position.
 - [ ] Works with `localStorage` blocked.
 - [ ] Two configured calendar links work independently over the same dates; each shows its own title, messages, songs and covers.
@@ -238,10 +233,10 @@ Provided assets (`assets/`): `background.svg`, `snow-tile.svg`, `banner.svg`, `d
 
 ## 11. Assumptions to confirm (change before building if wrong)
 
-1. UI texts (error messages, captions) are in **English**.
+1. UI texts (dates, error messages, captions and accessibility labels) are in **German**.
 2. Before December 1, 2026 all doors are available for testing; thereafter doors unlock Dec 1 to Dec 24 by the device's local date.
 3. Day numbers are scattered across the page (shuffled), not in order 1 to 24.
 4. Opened doors keep showing the first cover; for embedded songs, they show the generic interior instead.
 5. Layout is fixed (not random per load) using the provided `layout.json`.
-6. Cover-link calendars use links only. Calendars configured with Spotify embeds display the official players and separate Spotify links.
+6. Cover-link calendars use links only. Calendars configured with Spotify embeds display the official players.
 7. Covers and calendar data are stored in the repo. Calendar IDs and share links are not passwords: anyone who can access the public repo or page source can find every calendar, including its messages, Spotify links and covers, even before a door unlocks. Separate links provide independent experiences, not privacy or access control.
