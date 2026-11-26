@@ -1,0 +1,5 @@
+{
+  "alex": "data/calendars/alex.json",
+  "sam": "data/calendars/sam.json",
+  "regular": "data/calendars/regular.json"
+}

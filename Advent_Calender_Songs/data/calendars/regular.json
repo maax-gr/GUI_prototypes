@@ -1,0 +1,266 @@
+{
+  "year": 2026,
+  "title": "Advent",
+  "days": [
+    {
+      "day": 1,
+      "date": "2026-12-01",
+      "songs": [
+        {
+          "type": "spotify-embed",
+          "spotifyUrl": "https://open.spotify.com/track/3a9Qmzy2dqZsa8QAggkioN"
+        }
+      ]
+    },
+    {
+      "day": 2,
+      "date": "2026-12-02",
+      "songs": [
+        {
+          "type": "spotify-embed",
+          "spotifyUrl": "https://open.spotify.com/track/6GHlbRqY19d9rh8PEh7FzI"
+        },
+        {
+          "type": "spotify-embed",
+          "spotifyUrl": "https://open.spotify.com/track/2yGG7DTvI6mvDLnmUc7J0E"
+        }
+      ]
+    },
+    {
+      "day": 3,
+      "date": "2026-12-03",
+      "songs": [
+        {
+          "type": "spotify-embed",
+          "spotifyUrl": "https://open.spotify.com/track/21cbaIB8ks3dag4cqiG4zz"
+        }
+      ]
+    },
+    {
+      "day": 4,
+      "date": "2026-12-04",
+      "songs": [
+        {
+          "type": "spotify-embed",
+          "spotifyUrl": "https://open.spotify.com/track/1FYXNzi1u1vAl8aUC9TcdO"
+        }
+      ]
+    },
+    {
+      "day": 5,
+      "date": "2026-12-05",
+      "songs": [
+        {
+          "type": "spotify-embed",
+          "spotifyUrl": "https://open.spotify.com/track/5SqK1eoEmOOW3ev5arbw0i"
+        },
+        {
+          "type": "spotify-embed",
+          "spotifyUrl": "https://open.spotify.com/track/0LYwys0V2rejdfZ1LrEiun"
+        },
+        {
+          "type": "spotify-embed",
+          "spotifyUrl": "https://open.spotify.com/track/7aiOBXH2grU1n7K6GqaCDR"
+        }
+      ]
+    },
+    {
+      "day": 6,
+      "date": "2026-12-06",
+      "songs": [
+        {
+          "type": "spotify-embed",
+          "spotifyUrl": "https://open.spotify.com/track/2kB47ooeRDV052frZ9OObP"
+        }
+      ]
+    },
+    {
+      "day": 7,
+      "date": "2026-12-07",
+      "songs": [
+        {
+          "type": "spotify-embed",
+          "spotifyUrl": "https://open.spotify.com/track/5UQIP35G7BSNvRo9iqkXvx"
+        }
+      ]
+    },
+    {
+      "day": 8,
+      "date": "2026-12-08",
+      "songs": [
+        {
+          "type": "spotify-embed",
+          "spotifyUrl": "https://open.spotify.com/track/2NxsovVzuOzFSIlNeCxKsh"
+        },
+        {
+          "type": "spotify-embed",
+          "spotifyUrl": "https://open.spotify.com/track/3vuAesZb9rgtcoofBA6hyZ"
+        }
+      ]
+    },
+    {
+      "day": 9,
+      "date": "2026-12-09",
+      "songs": [
+        {
+          "type": "spotify-embed",
+          "spotifyUrl": "https://open.spotify.com/track/75Wgg4LerPD3mVO5hEyUN9"
+        }
+      ]
+    },
+    {
+      "day": 10,
+      "date": "2026-12-10",
+      "songs": [
+        {
+          "type": "spotify-embed",
+          "spotifyUrl": "https://open.spotify.com/track/4Wnr11ZrETXAK9xQu0q7iQ"
+        }
+      ]
+    },
+    {
+      "day": 11,
+      "date": "2026-12-11",
+      "songs": [
+        {
+          "type": "spotify-embed",
+          "spotifyUrl": "https://open.spotify.com/track/2XKPhyIzriLtkqSbEtnFey"
+        }
+      ]
+    },
+    {
+      "day": 12,
+      "date": "2026-12-12",
+      "songs": [
+        {
+          "type": "spotify-embed",
+          "spotifyUrl": "https://open.spotify.com/track/5wfQBQdHNoiUrYFKR8gHuh"
+        }
+      ]
+    },
+    {
+      "day": 13,
+      "date": "2026-12-13",
+      "songs": [
+        {
+          "type": "spotify-embed",
+          "spotifyUrl": "https://open.spotify.com/track/5nXvE7eKXduCSSEYrbW9RI"
+        }
+      ]
+    },
+    {
+      "day": 14,
+      "date": "2026-12-14",
+      "songs": [
+        {
+          "type": "spotify-embed",
+          "spotifyUrl": "https://open.spotify.com/track/3fLX6yRLD2IkWQUxDJEQ0S"
+        },
+        {
+          "type": "spotify-embed",
+          "spotifyUrl": "https://open.spotify.com/track/7jVcAxLj5deRjD17g4gdKK"
+        }
+      ]
+    },
+    {
+      "day": 15,
+      "date": "2026-12-15",
+      "songs": [
+        {
+          "type": "spotify-embed",
+          "spotifyUrl": "https://open.spotify.com/track/62PpNCrIep6clOAMg2gKt7"
+        }
+      ]
+    },
+    {
+      "day": 16,
+      "date": "2026-12-16",
+      "songs": [
+        {
+          "type": "spotify-embed",
+          "spotifyUrl": "https://open.spotify.com/track/5duv82C2CNzzXexT6N7Mxf"
+        }
+      ]
+    },
+    {
+      "day": 17,
+      "date": "2026-12-17",
+      "songs": [
+        {
+          "type": "spotify-embed",
+          "spotifyUrl": "https://open.spotify.com/track/4zYgyzWuDtd9P2fP54qeJ0"
+        }
+      ]
+    },
+    {
+      "day": 18,
+      "date": "2026-12-18",
+      "songs": [
+        {
+          "type": "spotify-embed",
+          "spotifyUrl": "https://open.spotify.com/track/72mHJsR2JqIKfAbtA5tYYX"
+        }
+      ]
+    },
+    {
+      "day": 19,
+      "date": "2026-12-19",
+      "songs": [
+        {
+          "type": "spotify-embed",
+          "spotifyUrl": "https://open.spotify.com/track/5mdZfLUpdMWTLzKCy0WBoQ"
+        }
+      ]
+    },
+    {
+      "day": 20,
+      "date": "2026-12-20",
+      "songs": [
+        {
+          "type": "spotify-embed",
+          "spotifyUrl": "https://open.spotify.com/track/79C4zh4TousCF0uws5xP1p"
+        }
+      ]
+    },
+    {
+      "day": 21,
+      "date": "2026-12-21",
+      "songs": [
+        {
+          "type": "spotify-embed",
+          "spotifyUrl": "https://open.spotify.com/track/1tReRTFnKKUh7nhVYg9d3L"
+        }
+      ]
+    },
+    {
+      "day": 22,
+      "date": "2026-12-22",
+      "songs": [
+        {
+          "type": "spotify-embed",
+          "spotifyUrl": "https://open.spotify.com/track/5EmvPcgd0OmF2PD4TIoGtF"
+        }
+      ]
+    },
+    {
+      "day": 23,
+      "date": "2026-12-23",
+      "songs": [
+        {
+          "type": "spotify-embed",
+          "spotifyUrl": "https://open.spotify.com/track/5xH2hp2X3Pi7bDGz35KNNX"
+        }
+      ]
+    },
+    {
+      "day": 24,
+      "date": "2026-12-24",
+      "songs": [
+        {
+          "type": "spotify-embed",
+          "spotifyUrl": "https://open.spotify.com/track/0SWlHzQ9AgI1cER99piR3p"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,342 @@
+{
+  "year": 2026,
+  "title": "Advent Alex",
+  "days": [
+    {
+      "day": 1,
+      "date": "2026-12-01",
+      "message": "Example day 1: replace this message and song.",
+      "songs": [
+        {
+          "title": "Bohemian Rhapsody",
+          "artist": "Queen",
+          "album": "A Night at the Opera",
+          "spotifyUrl": "https://open.spotify.com/track/4u7EnebtmKWzUH433cf5Q",
+          "cover": "covers/alex/example.jpg"
+        }
+      ]
+    },
+    {
+      "day": 2,
+      "date": "2026-12-02",
+      "message": "Example day 2: replace this message and song.",
+      "songs": [
+        {
+          "title": "Bohemian Rhapsody",
+          "artist": "Queen",
+          "album": "A Night at the Opera",
+          "spotifyUrl": "https://open.spotify.com/track/4u7EnebtmKWzUH433cf5Q",
+          "cover": "covers/alex/example.jpg"
+        }
+      ]
+    },
+    {
+      "day": 3,
+      "date": "2026-12-03",
+      "message": "Example day 3: replace this message and song.",
+      "songs": [
+        {
+          "title": "Bohemian Rhapsody",
+          "artist": "Queen",
+          "album": "A Night at the Opera",
+          "spotifyUrl": "https://open.spotify.com/track/4u7EnebtmKWzUH433cf5Q",
+          "cover": "covers/alex/example.jpg"
+        }
+      ]
+    },
+    {
+      "day": 4,
+      "date": "2026-12-04",
+      "message": "Example day 4: replace this message and song.",
+      "songs": [
+        {
+          "title": "Bohemian Rhapsody",
+          "artist": "Queen",
+          "album": "A Night at the Opera",
+          "spotifyUrl": "https://open.spotify.com/track/4u7EnebtmKWzUH433cf5Q",
+          "cover": "covers/alex/example.jpg"
+        }
+      ]
+    },
+    {
+      "day": 5,
+      "date": "2026-12-05",
+      "message": "Example day 5: replace this message and song.",
+      "songs": [
+        {
+          "title": "Bohemian Rhapsody",
+          "artist": "Queen",
+          "album": "A Night at the Opera",
+          "spotifyUrl": "https://open.spotify.com/track/4u7EnebtmKWzUH433cf5Q",
+          "cover": "covers/alex/example.jpg"
+        }
+      ]
+    },
+    {
+      "day": 6,
+      "date": "2026-12-06",
+      "message": "Example day 6: replace this message and song.",
+      "songs": [
+        {
+          "title": "Bohemian Rhapsody",
+          "artist": "Queen",
+          "album": "A Night at the Opera",
+          "spotifyUrl": "https://open.spotify.com/track/4u7EnebtmKWzUH433cf5Q",
+          "cover": "covers/alex/example.jpg"
+        }
+      ]
+    },
+    {
+      "day": 7,
+      "date": "2026-12-07",
+      "message": "Example day 7: replace this message and song.",
+      "songs": [
+        {
+          "title": "Bohemian Rhapsody",
+          "artist": "Queen",
+          "album": "A Night at the Opera",
+          "spotifyUrl": "https://open.spotify.com/track/4u7EnebtmKWzUH433cf5Q",
+          "cover": "covers/alex/example.jpg"
+        }
+      ]
+    },
+    {
+      "day": 8,
+      "date": "2026-12-08",
+      "message": "Example day 8: replace this message and song.",
+      "songs": [
+        {
+          "title": "Bohemian Rhapsody",
+          "artist": "Queen",
+          "album": "A Night at the Opera",
+          "spotifyUrl": "https://open.spotify.com/track/4u7EnebtmKWzUH433cf5Q",
+          "cover": "covers/alex/example.jpg"
+        }
+      ]
+    },
+    {
+      "day": 9,
+      "date": "2026-12-09",
+      "message": "Example day 9: replace this message and song.",
+      "songs": [
+        {
+          "title": "Bohemian Rhapsody",
+          "artist": "Queen",
+          "album": "A Night at the Opera",
+          "spotifyUrl": "https://open.spotify.com/track/4u7EnebtmKWzUH433cf5Q",
+          "cover": "covers/alex/example.jpg"
+        }
+      ]
+    },
+    {
+      "day": 10,
+      "date": "2026-12-10",
+      "message": "Example day 10: replace this message and song.",
+      "songs": [
+        {
+          "title": "Bohemian Rhapsody",
+          "artist": "Queen",
+          "album": "A Night at the Opera",
+          "spotifyUrl": "https://open.spotify.com/track/4u7EnebtmKWzUH433cf5Q",
+          "cover": "covers/alex/example.jpg"
+        }
+      ]
+    },
+    {
+      "day": 11,
+      "date": "2026-12-11",
+      "message": "Example day 11: replace this message and song.",
+      "songs": [
+        {
+          "title": "Bohemian Rhapsody",
+          "artist": "Queen",
+          "album": "A Night at the Opera",
+          "spotifyUrl": "https://open.spotify.com/track/4u7EnebtmKWzUH433cf5Q",
+          "cover": "covers/alex/example.jpg"
+        }
+      ]
+    },
+    {
+      "day": 12,
+      "date": "2026-12-12",
+      "message": "Example day 12: replace this message and song.",
+      "songs": [
+        {
+          "title": "Bohemian Rhapsody",
+          "artist": "Queen",
+          "album": "A Night at the Opera",
+          "spotifyUrl": "https://open.spotify.com/track/4u7EnebtmKWzUH433cf5Q",
+          "cover": "covers/alex/example.jpg"
+        }
+      ]
+    },
+    {
+      "day": 13,
+      "date": "2026-12-13",
+      "message": "Example day 13: replace this message and song.",
+      "songs": [
+        {
+          "title": "Bohemian Rhapsody",
+          "artist": "Queen",
+          "album": "A Night at the Opera",
+          "spotifyUrl": "https://open.spotify.com/track/4u7EnebtmKWzUH433cf5Q",
+          "cover": "covers/alex/example.jpg"
+        }
+      ]
+    },
+    {
+      "day": 14,
+      "date": "2026-12-14",
+      "message": "Example day 14: replace this message and song.",
+      "songs": [
+        {
+          "title": "Bohemian Rhapsody",
+          "artist": "Queen",
+          "album": "A Night at the Opera",
+          "spotifyUrl": "https://open.spotify.com/track/4u7EnebtmKWzUH433cf5Q",
+          "cover": "covers/alex/example.jpg"
+        }
+      ]
+    },
+    {
+      "day": 15,
+      "date": "2026-12-15",
+      "message": "Example day 15: replace this message and song.",
+      "songs": [
+        {
+          "title": "Bohemian Rhapsody",
+          "artist": "Queen",
+          "album": "A Night at the Opera",
+          "spotifyUrl": "https://open.spotify.com/track/4u7EnebtmKWzUH433cf5Q",
+          "cover": "covers/alex/example.jpg"
+        }
+      ]
+    },
+    {
+      "day": 16,
+      "date": "2026-12-16",
+      "message": "Example day 16: replace this message and song.",
+      "songs": [
+        {
+          "title": "Bohemian Rhapsody",
+          "artist": "Queen",
+          "album": "A Night at the Opera",
+          "spotifyUrl": "https://open.spotify.com/track/4u7EnebtmKWzUH433cf5Q",
+          "cover": "covers/alex/example.jpg"
+        }
+      ]
+    },
+    {
+      "day": 17,
+      "date": "2026-12-17",
+      "message": "Example day 17: replace this message and song.",
+      "songs": [
+        {
+          "title": "Bohemian Rhapsody",
+          "artist": "Queen",
+          "album": "A Night at the Opera",
+          "spotifyUrl": "https://open.spotify.com/track/4u7EnebtmKWzUH433cf5Q",
+          "cover": "covers/alex/example.jpg"
+        }
+      ]
+    },
+    {
+      "day": 18,
+      "date": "2026-12-18",
+      "message": "Example day 18: replace this message and song.",
+      "songs": [
+        {
+          "title": "Bohemian Rhapsody",
+          "artist": "Queen",
+          "album": "A Night at the Opera",
+          "spotifyUrl": "https://open.spotify.com/track/4u7EnebtmKWzUH433cf5Q",
+          "cover": "covers/alex/example.jpg"
+        }
+      ]
+    },
+    {
+      "day": 19,
+      "date": "2026-12-19",
+      "message": "Example day 19: replace this message and song.",
+      "songs": [
+        {
+          "title": "Bohemian Rhapsody",
+          "artist": "Queen",
+          "album": "A Night at the Opera",
+          "spotifyUrl": "https://open.spotify.com/track/4u7EnebtmKWzUH433cf5Q",
+          "cover": "covers/alex/example.jpg"
+        }
+      ]
+    },
+    {
+      "day": 20,
+      "date": "2026-12-20",
+      "message": "Example day 20: replace this message and song.",
+      "songs": [
+        {
+          "title": "Bohemian Rhapsody",
+          "artist": "Queen",
+          "album": "A Night at the Opera",
+          "spotifyUrl": "https://open.spotify.com/track/4u7EnebtmKWzUH433cf5Q",
+          "cover": "covers/alex/example.jpg"
+        }
+      ]
+    },
+    {
+      "day": 21,
+      "date": "2026-12-21",
+      "message": "Example day 21: replace this message and song.",
+      "songs": [
+        {
+          "title": "Bohemian Rhapsody",
+          "artist": "Queen",
+          "album": "A Night at the Opera",
+          "spotifyUrl": "https://open.spotify.com/track/4u7EnebtmKWzUH433cf5Q",
+          "cover": "covers/alex/example.jpg"
+        }
+      ]
+    },
+    {
+      "day": 22,
+      "date": "2026-12-22",
+      "message": "Example day 22: replace this message and song.",
+      "songs": [
+        {
+          "title": "Bohemian Rhapsody",
+          "artist": "Queen",
+          "album": "A Night at the Opera",
+          "spotifyUrl": "https://open.spotify.com/track/4u7EnebtmKWzUH433cf5Q",
+          "cover": "covers/alex/example.jpg"
+        }
+      ]
+    },
+    {
+      "day": 23,
+      "date": "2026-12-23",
+      "message": "Example day 23: replace this message and song.",
+      "songs": [
+        {
+          "title": "Bohemian Rhapsody",
+          "artist": "Queen",
+          "album": "A Night at the Opera",
+          "spotifyUrl": "https://open.spotify.com/track/4u7EnebtmKWzUH433cf5Q",
+          "cover": "covers/alex/example.jpg"
+        }
+      ]
+    },
+    {
+      "day": 24,
+      "date": "2026-12-24",
+      "message": "Example day 24: replace this message and song.",
+      "songs": [
+        {
+          "title": "Bohemian Rhapsody",
+          "artist": "Queen",
+          "album": "A Night at the Opera",
+          "spotifyUrl": "https://open.spotify.com/track/4u7EnebtmKWzUH433cf5Q",
+          "cover": "covers/alex/example.jpg"
+        }
+      ]
+    }
+  ]
+}
