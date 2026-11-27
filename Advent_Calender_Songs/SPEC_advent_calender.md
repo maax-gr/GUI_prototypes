@@ -19,7 +19,8 @@ js/storage.js
 js/date.js
 data/calendars.json        # maps calendar IDs to song files
 data/calendars/regular.json # Steph's calendar using Spotify embeds
-data/calendars/raw_list/metal.md # unfilled list for a future calendar
+data/calendars/metal.json   # metal calendar using Spotify embeds
+data/calendars/raw_list/metal.md # source song list for the metal calendar
 data/layout.json   # provided, fixed door positions
 assets/            # provided SVGs
 ```
@@ -32,15 +33,17 @@ Each calendar has a stable, unique ID and a separate data file. `data/calendars.
 
 ```json
 {
-  "regular": "data/calendars/regular.json"
+  "regular": "data/calendars/regular.json",
+  "metal": "data/calendars/metal.json"
 }
 ```
 
-IDs use lowercase letters, digits and hyphens only. Paths in the registry are relative to `index.html`; select files only from this registry, never by constructing a path from arbitrary URL input. To add a calendar, choose a new ID, add its data file and any needed covers, and add its entry to the registry. Do not reuse or rename an ID after sharing its link: it identifies both the calendar and its stored progress. The metal list is currently empty and has no calendar link.
+IDs use lowercase letters, digits and hyphens only. Paths in the registry are relative to `index.html`; select files only from this registry, never by constructing a path from arbitrary URL input. To add a calendar, choose a new ID, add its data file and any needed covers, and add its entry to the registry. Do not reuse or rename an ID after sharing its link: it identifies both the calendar and its stored progress.
 
-Share links to the same Pages deployment; Steph's link is:
+Share links to the same Pages deployment:
 
 - `https://<user>.github.io/<repo-name>/Advent_Calender_Songs/?calendar=regular`
+- `https://<user>.github.io/<repo-name>/Advent_Calender_Songs/?calendar=metal`
 
 The required `calendar` query parameter selects exactly one registered calendar. The same link works on multiple devices; opening one calendar must not change another calendar's content or opened-door state. Multiple configured calendars can run over the same December 2026 dates, without scheduling or activation conflicts.
 
@@ -84,7 +87,7 @@ Contains the fixed placement of all 24 doors: `rows` (door count per row: 3,2,3,
 ## 3. Calendar screen
 
 - Full-screen portrait layout. Page scrolls vertically (native scrolling). Background is `assets/background.svg` on a fixed layer (use a `position: fixed` pseudo-element or div, `background-size: cover; background-position: center bottom`). Optional drifting snow with `assets/snow-tile.svg` as a slowly translating layer (CSS only, subtle, disabled under `prefers-reduced-motion`).
-- Header: `assets/banner.svg` with the selected calendar's `title` as HTML text on top, plus `ornament-star.svg` / `ornament-snowflake.svg` as small decoration.
+- Header: `assets/banner.svg` with the selected calendar's `title` as HTML text on top, plus `ornament-star.svg` / `ornament-snowflake.svg` as small decoration. Titles containing a newline use a wider banner and two lines without changing the single-line banner.
 - Doors are placed per `layout.json`: row by row, door width = 28% of container width, with each door's `x`, `dy` and `rot` applied. Doors in each row are straight, evenly spaced and center aligned. **Never more than 3 doors per row, also on 320px wide screens.** Rows need enough vertical gap to prevent overlaps.
 - Bottom padding of the page: leave room (about 160px) so the last row sits above the hill/village part of the background.
 

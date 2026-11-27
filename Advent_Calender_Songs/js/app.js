@@ -125,6 +125,7 @@ function validateLayout(layout) {
 function makeCalendar(data, layout) {
   const header = document.createElement("header");
   header.className = "calendar-header";
+  if (data.title.includes("\n")) header.classList.add("multiline");
   const title = document.createElement("h1");
   title.textContent = data.title;
   const ornament = document.createElement("img");

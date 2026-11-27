@@ -1,3 +1,4 @@
 {
-  "regular": "data/calendars/regular.json"
+  "regular": "data/calendars/regular.json",
+  "metal": "data/calendars/metal.json"
 }

@@ -1,24 +1,24 @@
-Day 1:
-Day 2:
-Day 3:
-Day 4:
-Day 5:
-Day 6:
-Day 7:
-Day 8:
-Day 9:
-Day 10:
-Day 11:
-Day 12:
-Day 13:
-Day 14:
-Day 15:
-Day 16:
-Day 17:
-Day 18:
-Day 19:
-Day 20:
-Day 21:
-Day 22:
-Day 23:
-Day 24:
+Day 1: https://open.spotify.com/intl-de/track/0WensjQDSpBKps8yotIGJL?si=c0ed46c3583a4850
+Day 2: https://open.spotify.com/intl-de/track/6dijvEXmPs4XA05dYPaK1J?si=6e3670e0339b435d
+Day 3: https://open.spotify.com/track/3jNeK7mJZD8V7PzeBSz2eR
+Day 4: https://open.spotify.com/track/1tcUoU26Znhln78fUue20A
+Day 5: https://open.spotify.com/track/1m7lMzDR1hIU4Ue6xCzHoV
+Day 6: https://open.spotify.com/track/4NP0dpPaP6xMZi53QdMjWM
+Day 7: https://open.spotify.com/track/1xj9Mdr9jtBpRA6WqqMYbn
+Day 8: https://open.spotify.com/track/1TRnYoD4ICAX6FRxcRQ2sM
+Day 9: https://open.spotify.com/track/7N0DvWyvki3UkzJLxOoael
+Day 10: https://open.spotify.com/track/1PvNlWYUK0KDGPUv1PHCec
+Day 11: https://open.spotify.com/track/2HwouROQIVSHXwE6PZaCzC
+Day 12: https://open.spotify.com/track/2drTjmYf4KfzBeW5fCEYco
+Day 13: https://open.spotify.com/track/5XNMglEF4jEGV7HU7tQH5l
+Day 14: https://open.spotify.com/track/20yStqsSzTDl3Ie2ONxGvp
+Day 15: https://open.spotify.com/track/0LAwOpMA20nj3M6oDStbkv
+Day 16: https://open.spotify.com/track/6MVGo38XGhUJ2RUznCK9xm
+Day 17: https://open.spotify.com/track/0kmK5QHi81CYtjqHEmRFAB
+Day 18: https://open.spotify.com/track/2l1vYBu7SiV0vb6mg2xLoO
+Day 19: https://open.spotify.com/track/1dITa0REcdL0R7UM2mjPzm
+Day 20: https://open.spotify.com/track/7sxiG6BuAb28nh3qGmbz7L
+Day 21: https://open.spotify.com/track/5QLH7zAdcAJLgR25gtvtoK
+Day 22: https://open.spotify.com/track/6SOW1rdiCnxY64Fp89DluQ
+Day 23: https://open.spotify.com/track/0WSvEA3dE78CVvrNO4i6SL
+Day 24: https://open.spotify.com/track/6m6wiabYs4CyGeZMVlJfdI
