@@ -29,4 +29,4 @@ For local development, serve this folder from a static HTTP server. The Firebase
 
 ## Players and votes
 
-The first time you open the board, enter your name and pick a color (red, blue or yellow). The choice is stored in your browser; use "Playing as…" in the header to change it. Each player should use a different color. Adding an album counts as your vote, and ★ toggles it. Votes show as colored borders around the cover, always stacked red, blue, yellow.
+The first time you open the board, enter your name and pick a color (red, blue, yellow or green). The choice is stored in your browser; use "Playing as…" in the header to change it. Each player should use a different color. Adding an album counts as your vote, and ★ toggles it. Votes show as colored borders around the cover, always stacked red (inner), blue, yellow, green (outer).

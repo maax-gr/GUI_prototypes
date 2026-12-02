@@ -67,10 +67,10 @@ The page talks directly to Firebase and iTunes from the browser. There is no bac
 
 ### 4.6 Players and votes
 
-- On first visit each device asks for a **name** and one of three fixed **colors** (red, blue, yellow). The choice is saved in the browser (`localStorage`) and can be changed via the "Playing as…" link in the header. There are no accounts; players must pick different colors.
+- On first visit each device asks for a **name** and one of four fixed **colors** (red, blue, yellow, green). The choice is saved in the browser (`localStorage`) and can be changed via the "Playing as…" link in the header. There are no accounts; players must pick different colors.
 - Adding an album counts as the adder's first vote.
 - Each card has a ★ button that toggles the current player's vote on and off (undo).
-- Votes are shown as colored borders around the cover, always stacked in the fixed order red (inner), blue, yellow (outer), regardless of who voted first. The ★ tooltip lists the voters' names.
+- Votes are shown as colored borders around the cover, always stacked in the fixed order red (inner), blue, yellow, green (outer), regardless of who voted first. The ★ tooltip lists the voters' names.
 - Each card also has a ♫ button that opens the Spotify search; this replaces Ctrl/Cmd+click on touch screens (Ctrl/Cmd+click still works on desktop).
 - Buttons (★, ×, ♫) appear on hover on desktop and are always visible on touch screens.
 
